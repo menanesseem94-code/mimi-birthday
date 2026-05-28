@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Happy Birthday Ya Katkoty ❤️
+  </title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <!-- ألعاب نارية -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Cairo',sans-serif;
+    }
+
+    body{
+
+      background:
+      linear-gradient(
+      135deg,
+      #ff9ecf,
+      #ff5fa2,
+      #ff2d75);
+
+      background-size:400% 400%;
+
+      animation:bgMove 20s ease infinite;
+
+      min-height:100vh;
+
+      overflow-x:hidden;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      color:white;
+
+      padding:20px;
+
+      position:relative;
+
+    }
+
+    @keyframes bgMove{
+
+      0%{
+        background-position:0% 50%;
+      }
+
+      50%{
+        background-position:100% 50%;
+      }
+
+      100%{
+        background-position:0% 50%;
+      }
+
+    }
+
+    .container{
+
+      text-align:center;
+
+      background:
+      rgba(255,255,255,0.12);
+
+      padding:35px;
+
+      border-radius:30px;
+
+      backdrop-filter:blur(8px);
+
+      width:95%;
+
+      max-width:900px;
+
+      box-shadow:
+      0 0 40px rgba(0,0,0,0.25);
+
+      z-index:2;
+
+      animation:fadeUp 1s ease;
+
+      border:
+      1px solid rgba(255,255,255,0.2);
+
+    }
+
+    @keyframes fadeUp{
+
+      from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+      }
+
+      to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+      }
+
+    }
+
+    h1{
+
+      font-size:48px;
+
+      margin-bottom:20px;
+
+      font-weight:900;
+
+      text-shadow:
+      0 0 15px rgba(255,255,255,0.4);
+
+      animation:
+      pulse 2s infinite;
+
+    }
+
+    @keyframes pulse{
+
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.05);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+
+    }
+
+    p{
+
+      font-size:22px;
+
+      line-height:2;
+
+      margin-bottom:25px;
+
+    }
+
+    input{
+
+      width:100%;
+
+      padding:16px;
+
+      border:none;
+
+      border-radius:18px;
+
+      outline:none;
+
+      margin-top:10px;
+
+      font-size:18px;
+
+      text-align:center;
+
+    }
+
+    button{
+
+      margin-top:15px;
+
+      padding:15px 35px;
+
+      border:none;
+
+      border-radius:18px;
+
+      background:white;
+
+      color:#ff2d75;
+
+      font-size:18px;
+
+      cursor:pointer;
+
+      transition:0.3s;
+
+      font-weight:bold;
+
+      box-shadow:
+      0 0 15px rgba(255,255,255,0.3);
+
+    }
+
+    button:hover{
+
+      transform:scale(1.07);
+
+    }
+
+    .hidden{
+
+      display:none;
+
+    }
+
+    #countdown{
+
+      margin-top:20px;
+
+      font-size:30px;
+
+      color:white;
+
+      font-weight:bold;
+
+      line-height:1.8;
+
+      text-shadow:
+      0 0 10px rgba(255,255,255,0.4);
+
+    }
+
+    .gallery{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(230px,1fr));
+
+      gap:22px;
+
+      margin-top:35px;
+
+    }
+
+    .photo-card{
+
+      background:
+      rgba(255,255,255,0.12);
+
+      padding:12px;
+
+      border-radius:25px;
+
+      transition:0.4s;
+
+      box-shadow:
+      0 0 20px rgba(0,0,0,0.15);
+
+    }
+
+    .photo-card:hover{
+
+      transform:
+      translateY(-8px)
+      scale(1.02);
+
+    }
+
+    .photo-card img{
+
+      width:100%;
+
+      height:260px;
+
+      object-fit:cover;
+
+      border-radius:20px;
+
+      border:4px solid white;
+
+      cursor:pointer;
+
+      transition:0.3s;
+
+    }
+
+    .photo-card p{
+
+      margin-top:12px;
+
+      font-size:17px;
+
+      color:white;
+
+      line-height:1.8;
+
+    }
+
+    audio{
+
+      width:100%;
+
+      margin-top:25px;
+
+      border-radius:15px;
+
+    }
+
+    .heart{
+
+      position:absolute;
+
+      color:white;
+
+      animation:fall linear infinite;
+
+      opacity:0.7;
+
+      z-index:1;
+
+      pointer-events:none;
+
+      will-change:transform;
+
+    }
+
+    @keyframes fall{
+
+      0%{
+        transform:translateY(-10vh);
+      }
+
+      100%{
+        transform:translateY(110vh);
+      }
+
+    }
+
+    .popup{
+
+      position:fixed;
+
+      inset:0;
+
+      background:
+      rgba(0,0,0,0.7);
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      z-index:999;
+
+    }
+
+    .popup-box{
+
+      background:white;
+
+      color:#ff2d75;
+
+      padding:35px;
+
+      border-radius:25px;
+
+      max-width:500px;
+
+      text-align:center;
+
+      animation:fadeUp .5s ease;
+
+    }
+
+    .popup-box h2{
+
+      margin-bottom:15px;
+
+      font-size:32px;
+
+    }
+
+    .popup-box p{
+
+      color:#444;
+
+      font-size:20px;
+
+    }
+
+    .close-btn{
+
+      background:#ff2d75;
+
+      color:white;
+
+    }
+
+    @media(max-width:600px){
+
+      h1{
+        font-size:34px;
+      }
+
+      p{
+        font-size:18px;
+      }
+
+      #countdown{
+        font-size:22px;
+      }
+
+      .container{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container" id="loginBox">
+
+    <h1>
+      🎂 Happy Birthday Ya Katkoty 🎂
+    </h1>
+
+    <p>
+      tftkry eh elpassword ❤️
+    </p>
+
+    <h2 id="countdown"></h2>
+
+    <input
+    type="password"
+    id="password"
+    placeholder="tare5na?">
+
+    <button onclick="checkPassword()">
+      دخول ❤️
+    </button>
+
+  </div>
+
+  <div class="container hidden"
+  id="birthdayBox">
+
+    <h1>
+      ❤️ Happy Birthday My Love ❤️
+    </h1>
+
+    <p>
+
+      كل سنة وانتي اجمل حاجة حصلتلي 🌸<br>
+
+      وعقبال مليون سنة مع بعض ❤️<br><br>
+
+      بحبك جدًا ومهما كتبت كلام
+      مش هيوصف مكانتك عندي ✨<br>
+
+     و انتي اغلا حاجة عندي ❤️
+
+    </p>
+
+    <button onclick="showLove()">
+      special message 😘
+    </button>
+
+    <audio controls loop id="musicPlayer">
+
+      <source
+      src="music.mp3"
+      type="audio/mpeg">
+
+    </audio>
+
+    <div class="gallery">
+
+      <div class="photo-card">
+        <img src="1.jpg" onclick="openImage(this.src)">
+        <p>when you feel safe near me ❤️</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="2.jpg" onclick="openImage(this.src)">
+        <p>صورة في الدير عشان ربنا يبارك الامتحانات 🌸</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="3.jpg" onclick="openImage(this.src)">
+        <p>every moment with you is a special one✨</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="4.jpg" onclick="openImage(this.src)">
+        <p>بحب كل تفاصيلك ❤️</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="5.jpg" onclick="openImage(this.src)">
+        <p>you are my world 🌍</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="6.jpg" onclick="openImage(this.src)">
+        <p>وكل سنة وانتي حبيبتي ❤️</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const correctPassword = "222";
+
+    function checkPassword(){
+
+      const pass =
+      document.getElementById(
+      "password").value;
+
+      if(pass === correctPassword){
+
+        document
+        .getElementById("loginBox")
+        .classList.add("hidden");
+
+        document
+        .getElementById("birthdayBox")
+        .classList.remove("hidden");
+
+        const music =
+        document.getElementById(
+        "musicPlayer");
+
+        music.play().catch(()=>{});
+
+        setTimeout(()=>{
+
+          showLove();
+
+        },1500);
+
+      }
+
+      else{
+
+        alert(
+        "هاتي بوسة و هافتحلك 💋");
+
+      }
+
+    }
+
+    // العد التنازلي
+
+    const birthdayDate =
+    new Date("2026-05-31T00:00:00");
+
+    function updateCountdown(){
+
+      const now = new Date();
+
+      const diff =
+      birthdayDate - now;
+
+      if(diff <= 0){
+
+        document
+        .getElementById("countdown")
+        .innerHTML =
+        "🎉 today is my girlie s birthday 🎉";
+
+        let fireworkCount = 0;
+
+        const fireworkInterval = setInterval(()=>{
+
+          confetti({
+
+            particleCount:120,
+
+            spread:120,
+
+            origin:{ y:0.6 }
+
+          });
+
+          fireworkCount++;
+
+          if(fireworkCount >= 1){
+
+            clearInterval(
+            fireworkInterval);
+
+          }
+
+        },700);
+
+        for(let i = 0; i < 25; i++){
+
+          createHeart();
+
+        }
+
+        return;
+
+      }
+
+      const days = Math.floor(
+      diff / (1000 * 60 * 60 * 24));
+
+      const hours = Math.floor(
+      (diff %
+      (1000 * 60 * 60 * 24))
+      / (1000 * 60 * 60));
+
+      const minutes = Math.floor(
+      (diff %
+      (1000 * 60 * 60))
+      / (1000 * 60));
+
+      const seconds = Math.floor(
+      (diff %
+      (1000 * 60))
+      / 1000);
+
+      document
+      .getElementById(
+      "countdown")
+      .innerHTML =
+
+      `🎂 ${days} يوم ❤️
+      ${hours} ساعة 💖
+      ${minutes} دقيقة ✨
+      ${seconds} ثانية 🌸`;
+
+    }
+
+    setInterval(
+    updateCountdown,
+    1000);
+
+    updateCountdown();
+
+    function createHeart(){
+
+      const heart =
+      document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.innerHTML = "❤️";
+
+      heart.style.left =
+      Math.random() * 100 + "vw";
+
+      heart.style.animationDuration =
+      (Math.random() * 3 + 2)
+      + "s";
+
+      heart.style.fontSize =
+      (Math.random() * 20 + 15)
+      + "px";
+
+      document.body
+      .appendChild(heart);
+
+      setTimeout(()=>{
+
+        heart.remove();
+
+      },5000);
+
+    }
+
+    setInterval(createHeart,700);
+
+    function openImage(src){
+
+      const win =
+      window.open("");
+
+      win.document.write(`
+
+        <style>
+
+          body{
+
+            margin:0;
+
+            background:black;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            height:100vh;
+
+          }
+
+          img{
+
+            max-width:95%;
+
+            max-height:95%;
+
+            border-radius:20px;
+
+            border:4px solid white;
+
+          }
+
+        </style>
+
+        <img src="${src}">
+
+      `);
+
+    }
+
+    function showLove(){
+
+      const popup =
+      document.createElement("div");
+
+      popup.classList.add("popup");
+
+      popup.innerHTML = `
+
+        <div class="popup-box">
+
+          <h2>
+            ❤️ special message for you ❤️
+          </h2>
+
+          <p>
+kol sna w enty tyba ya btoty ktkoty 7boby
+enty ht4ofy elmessage dy fy 3ed meladk w atmna tkony
+ enbsty fy mofg2t youm elsbt w ahaahahah lw konty 3rfty 
+elpassword konty 3rfty elmofag2a w kol 7aga bs hard luck😘
+ w i wish you from my deepest of my heart a fucking happy
+ birthday my sweetheart w lw 3ayza tkmly elmofag2a eb3tely😘
+enjoy belswr w esm3y elo8nya lla5r please
+          </p>
+
+
+          <button
+          class="close-btn"
+
+          onclick=
+          "this.parentElement.parentElement.remove()">
+
+            إغلاق
+
+          </button>
+
+        </div>
+
+      `;
+
+      document.body
+      .appendChild(popup);
+
+    }
+
+  </script>
+
+</body>
+
+</html>
+
